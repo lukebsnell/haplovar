@@ -297,14 +297,13 @@ function annotatephylogeny {
 # Call the functions sequentially
 #setlogs
 extractrunname
-#extractq30intersect
-#createbam
-#logq30spanningreads
-#runfreebayes
-#findpositionsofvariance
-#housekeeping
-#haplotyping
+extractq30intersect
+createbam
+logq30spanningreads
+runfreebayes
+findpositionsofvariance
+housekeeping
+haplotyping
 if [ $treeresponse = "yes" ]; then phylogeny; fi
 if [ $treeresponse = "yes" ]; then annotatephylogeny; fi
-
 
