@@ -295,7 +295,7 @@ function annotatephylogeny {
 
 
 # Call the functions sequentially
-#setlogs
+setlogs
 extractrunname
 extractq30intersect
 createbam
@@ -306,4 +306,3 @@ housekeeping
 haplotyping
 if [ $treeresponse = "yes" ]; then phylogeny; fi
 if [ $treeresponse = "yes" ]; then annotatephylogeny; fi
-
