@@ -18,3 +18,27 @@
 - `refgenomes/sarscov2_spike.bed`
 - `refgenomes/flu_h1_ha.bed`
 - `refgenomes/flu_h3_ha.bed`
+
+## Machine-Specific Paths To Change
+
+`haplovar.sh` still contains several absolute local paths from the development machine. Update these before running on another system.
+
+Hardcoded local paths currently used in the script:
+
+- Nextflow binary: `/home/lbs/nextflow`
+- Conda init/profile: `/home/lbs/exe/miniforge3/etc/profile.d/conda.sh`
+- User shell init: `/home/lbs/.bashrc`
+- Tool binaries:
+  - `/home/lbs/exe/miniforge3/bin/NanoFilt`
+  - `/home/lbs/exe/miniforge3/bin/gofasta`
+  - `/home/lbs/exe/miniforge3/bin/iqtree2`
+- Kraken resources:
+  - `/home/lbs/transcriptomics_script/PlusPFP-8/k2_pluspfp_08gb_20230314_db`
+  - `/home/lbs/transcriptomics_script/PlusPFP-8/new_taxdump_2023-03-01_db`
+- SARS-CoV-2 ARTIC scheme directory fallback:
+  - `/home/lbs/Documents/SARS-CoV-2`
+
+Recommended approach:
+
+- Replace absolute paths with tools on `PATH` where possible.
+- Or define environment variables (for example `NEXTFLOW_BIN`, `CONDA_SH`, `SCHEME_DIR`) and reference those in the script.
